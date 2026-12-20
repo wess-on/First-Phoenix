@@ -12,11 +12,11 @@
 
 Нужен установленный клиент Discord для компьютера. Перед запуском мода полностью закройте Discord, включая значок в трее.
 
-| Клиент Discord | Система | Скачать · v1.0.0 |
+| Клиент Discord | Система | Скачать |
 |---|---|---|
-| Phoenix · Rust / GPUI | Linux x86-64 · Wayland | [Phoenix Native (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-phoenix-linux-x86_64.tar.gz) |
-| Classic · Electron | Linux | [Classic (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0.tar.gz) |
-| Classic · Electron | Windows · Node.js 22+ | [Classic (.exe)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/First-Phoenix-Classic.exe) · [ZIP](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0-windows.zip) |
+| Phoenix · Rust / GPUI | Linux x86-64 · Wayland | [v1.1.0 Phoenix Native (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz) · [`.sig`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz.sig) · [`.sha256`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz.sha256) · [`public.pem`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-release-public.pem) |
+| Classic · Electron | Linux | [v1.0.0 Classic (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0.tar.gz) |
+| Classic · Electron | Windows · Node.js 22+ | [v1.0.0 Classic (.exe)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/First-Phoenix-Classic.exe) · [ZIP](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0-windows.zip) |
 
 **Проверено на** Arch Linux + Hyprland · AMD Radeon RX 6700 XT · Phoenix `2.0.101989` / Classic `1.0.176`. Другие окружения Linux и актуальные сборки Windows пока не проверены.
 
@@ -28,14 +28,19 @@
 
 ## Возможности
 
-### Phoenix Native (`discord-by-wess-phoenix-linux-x86_64.tar.gz`)
-- **Встроенная вкладка `by wess_on` прямо в Настройках Discord:** 5 разделов (`Стиль | Фон | Эффекты | Лишнее | Ещё`), полноразмерная страница с полным скрытием родной правой вкладки (без просвечивания), прокрутка колёсиком, резервная плавающая пилюля и хоткей `F8` / `Ctrl+Shift+L`.
+### Phoenix Native (`phoenix-linux-x86_64.tar.gz`, v1.1.0)
+- **Встроенная вкладка `by wess_on` прямо в Настройках Discord:** 6 разделов (`Стиль | Фон | Эффекты | Лишнее | Ещё | Плагины`), полноразмерная страница с полным скрытием родной правой вкладки (без просвечивания), прокрутка колёсиком, резервная плавающая пилюля и хоткей `F8` / `Ctrl+Shift+L`.
 - **Темы на лету (в RAM):** 8 готовых стилей (`Sakura`, `Matrix`, `Cyberpunk`, `Ocean`, `Winter`, `Sunset`, `Crimson`, `Чистый`), 8 быстрых акцентов, насыщенность фона (`0..16`).
 - **Настоящие обои и прозрачность:** загрузка локальных JPEG/PNG под полупрозрачные панели Discord (`panelAlpha 5..100%`, `wallpaperDim 0..90%`, авто-акцент из обоев).
 - **Эффекты поверх окна (пропускают клики):** `Матрица`, `Сакура`, `Снег`, `Искры`, стили фона (`flat`, `glow`, `aurora`, `grid`), живое свечение и свет за курсором.
 - **Шрифты в RAM:** встроенные пресеты + загрузка собственного `.ttf` (применяется после перезапуска).
 - **Скрытие лишнего без перезапуска:** `Nitro`, `Магазин`, `Задания`, `«Друзья»`, `«Активные контакты»`, `«Запросы общения»`, `«Подарки»` в чате.
+- **Вкладка «Плагины» (новое в v1.1.0):** инструменты чата (**F9**, `wl-clipboard`), ручная история версий по ссылке на сообщение, режим чтения (**F10**), изолированные виджеты и шаблоны ответов на **Lua 5.4**.
 - **Расписание день / ночь** и **3 слота сохранённых профилей**.
+- **Подписанный защищённый релиз (новое в v1.1.0):**
+  - проверка **Ed25519**-подписи `RELEASE.sha256` и всех файлов как в лаунчере, так и внутри закрытого ядра (`libcrypto`);
+  - шифрование авторских меток **AES-256-GCM** (случайный ключ на каждую сборку, 4 доли ключа, AAD) и отдельная верхняя click-through поверхность метки (`0% CPU`, поверх панели и эффектов);
+  - привязка смещений GPUI к токену целостности метки, склейка и сокрытие внутренних символов ядра (`ld -r` + `objcopy`), вшитый SHA-256 для `message_rpc.mjs`, `RELRO`/`BIND_NOW`/`-fstack-protector-strong`, запуск подпроцессов без shell (`g_spawn_sync`).
 - **Файлы Discord не изменяются** (`integrity.json` остаётся нетронутым).
 
 ### Classic Launcher (`discord-by-wess-classic-v1.0.0.tar.gz`)
@@ -49,23 +54,28 @@
 
 ## Установка
 
-### 1. Discord Phoenix (Linux x86-64, Wayland)
-Скачайте `discord-by-wess-phoenix-linux-x86_64.tar.gz` по ссылке в таблице выше:
+### 1. Discord Phoenix (Linux x86-64, Wayland, v1.1.0)
+Скачайте `phoenix-linux-x86_64.tar.gz`, `.sig` и `phoenix-release-public.pem` из таблицы выше.
+Перед распаковкой сверьте SHA-256 публичного ключа (`ee72a47333e6395580f8441c62d00fe58aad4bef4b7e7631b0079c2fba1b7c0c`) и проверьте подпись:
 
 ```bash
-mkdir -p ~/first-phoenix
-tar -xzf discord-by-wess-phoenix-linux-x86_64.tar.gz -C ~/first-phoenix
-cd ~/first-phoenix
-./run-phoenix.sh
+sha256sum phoenix-release-public.pem
+openssl pkeyutl -verify -pubin -inkey phoenix-release-public.pem -rawin \
+  -in phoenix-linux-x86_64.tar.gz -sigfile phoenix-linux-x86_64.tar.gz.sig
+tar -xzf phoenix-linux-x86_64.tar.gz
+cd phoenix-linux-x86_64
+npm run phoenix:native
 ```
 
 Дополнительно:
-- `./install-desktop.sh` — добавить ярлык **Discord (by wess)** в меню приложений.
-- `./set-theme.sh sakura` — быстро переключить пресет из терминала.
-- `WESS_NATIVE_TAB=0 ./run-phoenix.sh` — аварийный запуск только с резервной пилюлей / `F8`.
-- `DISCORD_PHOENIX_BIN=/путь/к/discord-phoenix ./run-phoenix.sh` — если клиент установлен в нестандартный каталог.
+- `npm run phoenix:native:desktop` — добавить ярлык **Discord (by wess)** в меню приложений.
+- `npm run phoenix:native:set -- sakura` — быстро переключить пресет из терминала.
+- `WESS_PLUGINS_OFF=1 npm run phoenix:native` — запуск без вкладки плагинов.
+- `WESS_NATIVE_TAB=0 npm run phoenix:native` — аварийный запуск только с резервной пилюлей / `F8`.
+- `WESS_REBUILD=1 npm run phoenix:native` — локальная пересборка открытых исходников против закрытого ядра на один запуск.
+- `DISCORD_PHOENIX_BIN=/путь/к/discord-phoenix npm run phoenix:native` — если клиент установлен в нестандартный каталог.
 
-**Зависимости:** `wayland-client`, `cairo`, `libjpeg-turbo`, `libpng` (опционально `zenity` для выбора файлов).
+**Зависимости:** `openssl` (`libcrypto`, Ed25519), GNU `sha256sum`, `node` 22+, `npm`, `wayland-client`, `cairo`, `libjpeg`, `libpng`, `lua5.4`, `glib-2.0`, `gio-2.0`, `pangocairo` (опционально `wl-clipboard` для инструментов чата и `zenity` для выбора файлов).
 
 ### 2. Discord Classic (Windows / Linux)
 - **Для Windows (один файл `.exe`):** скачайте **`First-Phoenix-Classic.exe`** по ссылке в таблице выше, полностью закройте Discord и просто запустите его (файлы распакуются автоматически в `%LOCALAPPDATA%\First-Phoenix-Classic\`). Требуется установленный **Node.js 22+**.
