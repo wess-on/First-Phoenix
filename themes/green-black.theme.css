@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Matrix Glass — Cyber-Minimalist Theme for Discord (Hyprland / Linux Edition)
+   ==========================================================================
+   Управляется панелью настроек (кнопка ⚙ в углу окна).
+   Всё строится на переменных --lss-*: панель меняет их на лету (отдельная таблица стилей),
+   а производные цвета (фоны, hover, границы) считаются через color-mix от акцента.
+   ========================================================================== */
+
+/* Значения по умолчанию на <html> */
+html {
+  --lss-accent: #00e08a;
+  --lss-on-accent: #02130b;
+  --lss-radius: 12px;
+  --lss-blur: 20px;
+  --lss-glow: 1;
+  --lss-tint: 6;
+}
+
+:root:root,
+.theme-dark.theme-dark,
+.theme-darker.theme-darker,
+.theme-light.theme-light {
+  /* Производные от акцента */
+  --lss-accent-hover: color-mix(in srgb, var(--lss-accent) 82%, white) !important;
+  --lss-accent-active: color-mix(in srgb, var(--lss-accent) 75%, black) !important;
+  --lss-tint-4: color-mix(in srgb, var(--lss-accent) 4%, transparent) !important;
+  --lss-tint-8: color-mix(in srgb, var(--lss-accent) 8%, transparent) !important;
+  --lss-tint-14: color-mix(in srgb, var(--lss-accent) 14%, transparent) !important;
+  --lss-tint-20: color-mix(in srgb, var(--lss-accent) 20%, transparent) !important;
+  --lss-tint-28: color-mix(in srgb, var(--lss-accent) 28%, transparent) !important;
+  --lss-tint-40: color-mix(in srgb, var(--lss-accent) 40%, transparent) !important;
+
+  /* Прозрачные стеклянные фоны для аппаратного блюра Hyprland */
+  --lss-glass-lowest: rgba(6, 8, 12, 0.62) !important;
+  --lss-glass-lower: rgba(9, 12, 18, 0.70) !important;
+  --lss-glass-low: rgba(12, 16, 24, 0.76) !important;
+  --lss-glass-surface: rgba(16, 22, 32, 0.82) !important;
+
+  /* Сплошные цвета фона (для совместимости с настройками) */
+  --lss-solid-lowest: color-mix(in srgb, var(--lss-accent) calc(var(--lss-tint) * 0.5%), #050505) !important;
+  --lss-solid-lower: color-mix(in srgb, var(--lss-accent) calc(var(--lss-tint) * 0.66%), #070707) !important;
+  --lss-solid-low: color-mix(in srgb, var(--lss-accent) calc(var(--lss-tint) * 0.83%), #090909) !important;
+
+  --background-base-lowest: var(--lss-glass-lowest) !important;
+  --background-base-lower: var(--lss-glass-lower) !important;
+  --background-base-low: var(--lss-glass-low) !important;
+  --background-surface-high: var(--lss-glass-surface) !important;
+  --background-surface-higher: rgba(20, 27, 40, 0.88) !important;
+  --background-surface-highest: rgba(24, 32, 48, 0.94) !important;
+
+  /* Шкала скруглений */
+  --radius-xs: calc(var(--lss-radius) * 0.33) !important;
+  --radius-sm: calc(var(--lss-radius) * 0.66) !important;
+  --radius-md: var(--lss-radius) !important;
+  --radius-lg: calc(var(--lss-radius) * 1.33) !important;
+  --radius-xl: calc(var(--lss-radius) * 2) !important;
+  --radius-xxl: calc(var(--lss-radius) * 2.66) !important;
+
+  /* Тени и рамки */
+  --shadow-border: 0 0 0 1px var(--border-subtle) !important;
+  --shadow-high: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 12%), transparent) !important;
+  --shadow-medium: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
+  --bg-surface-raised: var(--background-surface-higher) !important;
+  --background-accent: color-mix(in srgb, var(--lss-accent) 14%, rgba(10, 14, 20, 0.8)) !important;
+  --background-mod-subtle: var(--lss-tint-4) !important;
+  --background-mod-normal: var(--lss-tint-8) !important;
+  --background-mod-muted: color-mix(in srgb, var(--lss-accent) 6%, transparent) !important;
+  --background-mod-strong: var(--lss-tint-14) !important;
+
+  /* Границы */
+  --border-subtle: color-mix(in srgb, var(--lss-accent) 12%, rgba(255, 255, 255, 0.05)) !important;
+  --border-normal: color-mix(in srgb, var(--lss-accent) 22%, rgba(255, 255, 255, 0.08)) !important;
+  --border-strong: color-mix(in srgb, var(--lss-accent) 36%, rgba(255, 255, 255, 0.12)) !important;
+
+  /* Поля ввода и карточки */
+  --input-background-default: rgba(12, 16, 22, 0.72) !important;
+  --input-background-hover: rgba(16, 22, 30, 0.82) !important;
+  --input-background-active: rgba(20, 26, 36, 0.90) !important;
+  --card-primary-bg: rgba(14, 18, 26, 0.75) !important;
+  --card-secondary-bg: rgba(10, 14, 20, 0.65) !important;
+
+  /* Текст */
+  --text-normal: #e3ede8 !important;
+  --text-muted: #8fa89b !important;
+  --header-primary: #ffffff !important;
+  --header-secondary: #c2d9ce !important;
+  --interactive-normal: #9bb5a7 !important;
+  --interactive-hover: var(--lss-accent-hover) !important;
+  --interactive-active: #ffffff !important;
+  --interactive-muted: #4e6357 !important;
+
+  /* Кнопки */
+  --control-primary-background-default: var(--lss-accent) !important;
+  --control-primary-background-hover: var(--lss-accent-hover) !important;
+  --control-primary-background-active: var(--lss-accent-active) !important;
+  --control-primary-border-default: var(--lss-accent) !important;
+  --control-primary-border-hover: var(--lss-accent-hover) !important;
+  --control-primary-border-active: var(--lss-accent-active) !important;
+  --control-primary-text-default: var(--lss-on-accent) !important;
+  --control-primary-text-hover: var(--lss-on-accent) !important;
+  --control-primary-text-active: var(--lss-on-accent) !important;
+  --control-primary-icon-default: var(--lss-on-accent) !important;
+  --control-primary-icon-hover: var(--lss-on-accent) !important;
+  --control-primary-icon-active: var(--lss-on-accent) !important;
+
+  /* Blurple → Акцент */
+  --brand-300: color-mix(in srgb, var(--lss-accent) 50%, white) !important;
+  --brand-360: color-mix(in srgb, var(--lss-accent) 70%, white) !important;
+  --brand-400: color-mix(in srgb, var(--lss-accent) 80%, white) !important;
+  --brand-430: color-mix(in srgb, var(--lss-accent) 90%, white) !important;
+  --brand-460: var(--lss-accent) !important;
+  --brand-500: var(--lss-accent) !important;
+  --brand-530: color-mix(in srgb, var(--lss-accent) 90%, black) !important;
+  --brand-560: color-mix(in srgb, var(--lss-accent) 80%, black) !important;
+  --brand-600: color-mix(in srgb, var(--lss-accent) 68%, black) !important;
+  --brand-630: color-mix(in srgb, var(--lss-accent) 56%, black) !important;
+  --brand-660: color-mix(in srgb, var(--lss-accent) 44%, black) !important;
+  --brand-700: color-mix(in srgb, var(--lss-accent) 32%, black) !important;
+
+  /* Статусы */
+  --status-positive: #00e08a !important;
+  --status-positive-background: #00e08a !important;
+}
+
+/* ==========================================================================
+   Прозрачность внешнего холста для аппаратного блюра Hyprland
+   ========================================================================== */
+html,
+body,
+#app-mount,
+[class*="appAsidePanelWrapper_"],
+[class*="notAppAsidePanel_"],
+[class*="app_"][class*="desktop_"],
+[class*="bg_"][class*="base_"] {
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   Скроллбары
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--lss-accent) 26%, rgba(20, 24, 32, 0.7));
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lss-accent);
+  box-shadow: 0 0 10px var(--lss-accent);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::selection {
+  background: color-mix(in srgb, var(--lss-accent) 35%, transparent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Панель серверов (Guilds Sidebar)
+   ========================================================================== */
+nav[class*="guilds_"],
+ul[data-list-id="guildsnav"] {
+  background: var(--lss-glass-lowest) !important;
+}
+
+/* Свечение полоски активного сервера */
+[class*="pill_"] span[class*="item_"] {
+  background-color: var(--lss-accent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 75%), transparent);
+}
+
+/* ==========================================================================
+   Боковая панель каналов (Channels Sidebar)
+   ========================================================================== */
+div[class*="sidebar_"] {
+  background: var(--lss-glass-lower) !important;
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* Элементы каналов: стильный hover и активное состояние */
+[class*="channel_"] [class*="interactive_"] {
+  border-radius: var(--radius-sm) !important;
+  transition: all 0.15s ease-out;
+  border-left: 2px solid transparent;
+}
+[class*="channel_"] [class*="interactive_"]:hover {
+  background-color: var(--lss-tint-8) !important;
+  border-left: 2px solid color-mix(in srgb, var(--lss-accent) 50%, transparent);
+  transform: translateX(2px);
+}
+[class*="channel_"] [class*="selected_"] [class*="interactive_"],
+[class*="channel_"][class*="selected_"] {
+  background: linear-gradient(90deg, var(--lss-tint-14) 0%, transparent 100%) !important;
+  border-left: 2px solid var(--lss-accent) !important;
+}
+
+/* Непрочитанные каналы: акцентная точка */
+[class*="unread_"] {
+  background-color: var(--lss-accent) !important;
+  box-shadow: 0 0 8px var(--lss-accent);
+}
+
+/* ==========================================================================
+   Нижняя панель пользователя (User Panel: Avatar, Mute, Deafen, Settings)
+   ========================================================================== */
+section[class*="panels_"] {
+  background: rgba(8, 12, 16, 0.85) !important;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  margin: 4px 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+section[class*="panels_"] button:hover {
+  color: var(--lss-accent-hover) !important;
+  text-shadow: 0 0 8px var(--lss-accent);
+}
+
+/* ==========================================================================
+   Основная область чата
+   ========================================================================== */
+main[class*="chatContent_"],
+div[class*="chat_"] {
+  background: var(--lss-glass-low) !important;
+}
+
+/* Верхняя шапка чата */
+section[class*="title_"] {
+  background: var(--lss-glass-lowest) !important;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Строка поиска */
+[class*="searchBar_"] {
+  background: var(--input-background-default) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+[class*="searchBar_"]:focus-within {
+  border-color: var(--lss-accent) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 25%), transparent) !important;
+}
+
+/* Поле ввода сообщения (Channel Text Area) */
+[class*="channelTextArea_"] {
+  background: var(--input-background-default) !important;
+  border: 1px solid var(--border-normal) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 14px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 10%), transparent);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[class*="channelTextArea_"]:focus-within {
+  border-color: var(--lss-accent) !important;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.5), 0 0 26px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 32%), transparent) !important;
+  transform: translateY(-1px);
+}
+
+/* Список сообщений: мягкая подсветка */
+[class*="messageListItem_"]:hover {
+  background-color: var(--lss-tint-4) !important;
+}
+
+/* Встроенные карточки (Embeds) */
+[class*="embedFull_"] {
+  background: rgba(10, 14, 20, 0.72) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Блоки кода */
+pre code,
+code.inline {
+  background: rgba(8, 12, 16, 0.85) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-xs) !important;
+}
+
+/* ==========================================================================
+   Список участников (Members List)
+   ========================================================================== */
+aside[class*="membersWrap_"],
+div[class*="members_"] {
+  background: var(--lss-glass-lower) !important;
+  border-left: 1px solid var(--border-subtle);
+}
+
+[class*="member_"]:hover {
+  background-color: var(--lss-tint-4) !important;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Всплывающие меню, модальные окна и карточки профилей
+   ========================================================================== */
+div[class*="menu_"],
+div[class*="popout_"],
+div[class*="modal_"] {
+  background: rgba(10, 14, 20, 0.90) !important;
+  -webkit-backdrop-filter: blur(var(--lss-blur));
+  backdrop-filter: blur(var(--lss-blur));
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-high) !important;
+}
+
+/* ==========================================================================
+   Экран входа (Auth Box)
+   ========================================================================== */
+[class*="characterBackground"] {
+  background:
+    radial-gradient(60% 50% at 20% 15%, color-mix(in srgb, var(--lss-accent) 22%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 85% 85%, color-mix(in srgb, var(--lss-accent) 16%, transparent), transparent 70%),
+    linear-gradient(160deg, #030303 0%, color-mix(in srgb, var(--lss-accent) 5%, #050505) 55%, #030303 100%) !important;
+}
+[class*="characterBackground"] img[class*="artwork"] { display: none !important; }
+
+[class*="authBox"] {
+  background: color-mix(in srgb, var(--lss-accent) 4%, rgba(6, 6, 6, 0.72)) !important;
+  -webkit-backdrop-filter: blur(var(--lss-blur)) saturate(140%);
+  backdrop-filter: blur(var(--lss-blur)) saturate(140%);
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--lss-radius) * 1.5) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 14%), transparent);
+}
+
+[class*="authBox"] input {
+  background: var(--input-background-default) !important;
+  border-radius: var(--lss-radius) !important;
+  transition: box-shadow 0.15s ease;
+}
+[class*="authBox"] input:focus {
+  box-shadow: 0 0 0 2px var(--lss-tint-40);
+}
+
+[class*="authBox"] button[type="submit"] {
+  border-radius: var(--lss-radius) !important;
+  font-weight: 700;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 38%), transparent);
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+[class*="authBox"] button[type="submit"]:hover {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--lss-accent) calc(var(--lss-glow) * 55%), transparent);
+}
+[class*="authBox"] button[type="submit"]:active { transform: translateY(1px); }

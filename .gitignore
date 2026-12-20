@@ -1,0 +1,8 @@
+node_modules/
+dist/
+launcher-data/
+Screenshot*.png
+*.log
+phoenix/native/build/
+phoenix/native/private/
+.phoenix-signing/

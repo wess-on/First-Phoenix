@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+:root { color-scheme: dark; --accent: #ed91ca; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; font-family: system-ui, sans-serif; color: #f7f1fa; background: #0c0a12;
+  transition: opacity 400ms ease, transform 400ms cubic-bezier(.2,.8,.2,1); }
+body.closing { opacity: 0; transform: scale(1.025); }
+.card { position: relative; display: flex; height: 100%; align-items: center; overflow: hidden; isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, #211d2a);
+  background: radial-gradient(ellipse at 78% 34%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 48%), #0c0a12; }
+.card::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .2; z-index: -1;
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: linear-gradient(90deg, transparent 23%, #000 100%); }
+.copy { position: relative; z-index: 3; width: 61%; padding: 36px 0 34px 40px; animation: intro 850ms cubic-bezier(.2,.8,.2,1) both; }
+.eyebrow { display: flex; align-items: center; gap: 7px; color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+h1 { margin: 17px 0 9px; max-width: 285px; font-size: 22px; line-height: 1.22; letter-spacing: -.035em; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.subtitle { color: #aba1b4; font-size: 11px; line-height: 1.5; }
+.track { position: relative; height: 4px; width: 235px; max-width: 100%; margin-top: 25px; overflow: hidden; border-radius: 4px; background: #302b39; }
+.bar { width: 92%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 40%, #7b61bd), var(--accent), #fff); box-shadow: 0 0 10px var(--accent); animation: loading 10s ease-out forwards; transform-origin: left; }
+.foot { display: flex; justify-content: space-between; gap: 8px; width: 235px; max-width: 100%; margin-top: 10px; color: #817687; font-size: 9px; font-weight: 600; letter-spacing: .09em; }
+.status { color: color-mix(in srgb, var(--accent) 75%, #bbb); }
+.scene { position: absolute; z-index: 1; right: 5px; top: 50%; width: 240px; height: 240px; margin-top: -120px; perspective: 650px; pointer-events: none; animation: scene-in 1s cubic-bezier(.16,1,.3,1) both; }
+.orbit { position: absolute; inset: 18px; transform-style: preserve-3d; animation: float 5s ease-in-out infinite; }
+.ring { position: absolute; inset: 4px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); transform-style: preserve-3d;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 26%, transparent), inset 0 0 14px color-mix(in srgb, var(--accent) 12%, transparent); }
+.ring::after { content: ''; position: absolute; left: 48%; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px var(--accent); }
+.ring.one { animation: orbit-one 8s linear infinite; }
+.ring.two { inset: 18px; opacity: .75; animation: orbit-two 11s linear infinite; }
+.ring.three { inset: 32px; opacity: .6; animation: orbit-three 13s linear infinite; }
+.core { position: absolute; top: 50%; left: 50%; width: 90px; height: 90px; margin: -45px; display: grid; place-items: center; border-radius: 27px;
+  border: 1px solid color-mix(in srgb, var(--accent) 62%, white 10%); background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 35%, #373047), #171320 76%);
+  box-shadow: 0 18px 35px #0009, inset 0 1px 0 #ffffff30, 0 0 28px color-mix(in srgb, var(--accent) 24%, transparent);
+  transform: rotate(-8deg); animation: core 5s ease-in-out infinite; }
+.core span { color: #fff; font-size: 42px; font-weight: 800; letter-spacing: -.1em; text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 75%, transparent); transform: translateX(-2px); }
+.spark { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: twinkle 2.5s ease-in-out infinite alternate; }
+.spark.a { top: 36px; right: 40px; }.spark.b { left: 12px; top: 88px; animation-delay: -.8s; }.spark.c { right: 26px; bottom: 54px; animation-delay: -1.5s; }
+body[data-style="minimal"] .card { background: #111018; }
+body[data-style="minimal"] .card::after, body[data-style="minimal"] .ring.two, body[data-style="minimal"] .ring.three, body[data-style="minimal"] .spark { display: none; }
+body[data-style="minimal"] .ring.one { opacity: .5; }
+body[data-style="sakura"] .card { background: radial-gradient(ellipse at 78% 34%, color-mix(in srgb, var(--accent) 23%, transparent), transparent 55%), #180d1b; }
+body[data-style="sakura"] .eyebrow::before { border-radius: 0 70% 0 70%; transform: rotate(45deg); }
+@keyframes intro { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes scene-in { from { opacity: 0; transform: translateY(15px) scale(.88); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%,100% { transform: translateY(-4px); } 50% { transform: translateY(5px); } }
+@keyframes core { 0%,100% { transform: perspective(500px) rotateY(-12deg) rotateX(5deg) rotate(-8deg); } 50% { transform: perspective(500px) rotateY(12deg) rotateX(-5deg) rotate(-4deg); } }
+@keyframes orbit-one { from { transform: rotateX(68deg) rotateY(-20deg) rotateZ(0deg); } to { transform: rotateX(68deg) rotateY(-20deg) rotateZ(360deg); } }
+@keyframes orbit-two { from { transform: rotateX(72deg) rotateY(57deg) rotateZ(360deg); } to { transform: rotateX(72deg) rotateY(57deg) rotateZ(0deg); } }
+@keyframes orbit-three { from { transform: rotateX(12deg) rotateY(65deg) rotateZ(0deg); } to { transform: rotateX(12deg) rotateY(65deg) rotateZ(360deg); } }
+@keyframes twinkle { from { opacity: .3; transform: scale(.7); } to { opacity: 1; transform: scale(1.4); } }
+@keyframes loading { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .bar { width: 60%; } }
+</style></head><body><main class="card">
+<div class="scene" aria-hidden="true"><div class="orbit"><div class="ring one"></div><div class="ring two"></div><div class="ring three"></div><div class="core"><span>W</span></div></div><i class="spark a"></i><i class="spark b"></i><i class="spark c"></i></div>
+<div class="copy"><div class="eyebrow">by wess_on</div><h1 id="title">Запускаем кастомный Discord</h1><div class="subtitle">Подключаем оформление и настройки</div><div class="track"><div class="bar"></div></div><div class="foot"><span>CREATOR WESS_ON</span><span class="status">ЗАГРУЗКА</span></div></div>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const color = params.get('color');
+if (/^#[0-9a-f]{6}$/i.test(color || '')) document.documentElement.style.setProperty('--accent', color);
+if (['glow', 'minimal', 'sakura'].includes(params.get('style'))) document.body.dataset.style = params.get('style');
+const title = params.get('title');
+if (title) document.getElementById('title').textContent = title.slice(0, 80);
+</script></body></html>

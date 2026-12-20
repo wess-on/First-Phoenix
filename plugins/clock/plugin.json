@@ -1,0 +1,13 @@
+{
+  "id": "clock",
+  "name": "Часы",
+  "version": "1.0.0",
+  "author": "lss-ds",
+  "description": "Маленькие часы в углу окна Discord.",
+  "settings": [
+    { "key": "format24", "type": "toggle", "label": "24-часовой формат", "default": true },
+    { "key": "seconds", "type": "toggle", "label": "Показывать секунды", "default": false },
+    { "key": "corner", "type": "select", "label": "Угол", "default": "bottom-right",
+      "options": [["top-right", "Справа сверху"], ["bottom-right", "Справа снизу"], ["bottom-left", "Слева снизу"], ["top-left", "Слева сверху"]] }
+  ]
+}

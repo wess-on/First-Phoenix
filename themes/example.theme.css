@@ -1,0 +1,11 @@
+/* Пример темы. Имя активной темы задаётся в config.json ("theme").
+   Сохраните файл — стили применятся сразу, без перезапуска.
+   Классы Discord хешированные и меняются, поэтому опираемся на общие селекторы. */
+
+/* Тонкий скроллбар в акцентном цвете */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #5865f2; border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Заметная рамка вокруг окна — по ней сразу видно, что тема работает */
+html { box-shadow: inset 0 0 0 2px #5865f2; }

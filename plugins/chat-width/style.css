@@ -1,0 +1,2 @@
+/* Плагин только из стилей: style.css подключается сам. Значение из настроек добавляет index.js. */
+[class*="messageContent_"] { max-width: var(--cw-width, 900px) !important; }

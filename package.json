@@ -1,0 +1,24 @@
+{
+  "name": "lss-ds",
+  "version": "0.1.0",
+  "description": "Кастомный лаунчер и нативная система оформления для официального клиента Discord (Classic Electron и Phoenix): темы, обои, шрифты, эффекты и чистый интерфейс без правки файлов Discord.",
+  "main": "src/main/index.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "phoenix:native": "bash tools/phoenix-native.sh",
+    "phoenix:native:set": "bash tools/phoenix-native-set.sh",
+    "phoenix:native:desktop": "bash tools/phoenix-native-desktop.sh",
+    "discord": "node launcher/index.js",
+    "discord:audit": "node launcher/index.js --audit",
+    "shortcut": "node launcher/install.js",
+    "shortcut:remove": "node launcher/install.js --remove"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
