@@ -1,6 +1,4 @@
-Первый Феникс · by wess_on (creator wess_on)
+First Phoenix · by wess_on (creator wess_on)
 All rights reserved.
 
-Only compiled/packaged release builds are published in GitHub Releases.
-Source code is not published in this repository.
 Provided "as is" without warranty of any kind; use at your own risk.
