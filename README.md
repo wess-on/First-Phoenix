@@ -105,7 +105,8 @@ cd ~/first-phoenix
 **Зависимости:** `wayland-client`, `cairo`, `libjpeg-turbo`, `libpng` (опционально `zenity` для выбора файлов).
 
 ### 2. Discord Classic (Windows / Linux)
-- **Для Windows:** скачайте `discord-by-wess-classic-v1.0.0-windows.zip` со страницы **[Releases](https://github.com/wess-on/First-Phoenix/releases)**, распакуйте весь архив в одну папку, полностью закройте Discord и запустите **`First-Phoenix-Classic.exe`** (или `run-windows.bat`). Для работы нужен установленный **Node.js 22+**.
+- **Для Windows (один файл `.exe`):** скачайте **`First-Phoenix-Classic.exe`** со страницы **[Releases](https://github.com/wess-on/First-Phoenix/releases)**, полностью закройте Discord и просто запустите его (файлы распакуются автоматически в `%LOCALAPPDATA%\First-Phoenix-Classic\`). Требуется установленный **Node.js 22+**.
+- **Для Windows (архив `.zip`):** альтернативный вариант — `discord-by-wess-classic-v1.0.0-windows.zip` (распаковать в папку и запустить `First-Phoenix-Classic.exe` или `run-windows.bat`).
 - **Для Linux:** скачайте `discord-by-wess-classic-v1.0.0.tar.gz`:
 
 ```bash
