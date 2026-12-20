@@ -2,11 +2,13 @@
 
 Кастомизация официального клиента Discord **для людей без подписки Nitro** — собственные темы, обои, шрифты, эффекты и чистый интерфейс **без изменения файлов Discord на диске** и без обхода платных функций магазина.
 
+[![Скачать v1.0.0](https://img.shields.io/badge/Download-v1.0.0-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wess-on/First-Phoenix/releases/latest)
+[![Написать в Discord](https://img.shields.io/badge/Discord-Написать%20wess__on-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1378771734273982554)
+[![Платформа](https://img.shields.io/badge/Tested%20on-Arch%20Linux%20%7C%20Hyprland-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](#совместимость-и-обратная-связь)
+
 Доступны две версии:
 - **Discord Phoenix (Linux x86-64, Wayland)** — нативный C++20 `LD_PRELOAD` модуль (`libwess_phoenix_native.so`) с встроенной вкладкой **`by wess_on`** прямо внутри Настроек Discord.
 - **Discord Classic (Windows / Linux, Electron)** — готовый лаунчер с подключением через `--remote-debugging-pipe` (без открытого порта), встроенной вкладкой **`by wess_on`** и защитой от телеметрии.
-
-> **by wess · creator wess_on**
 
 ---
 
@@ -20,19 +22,42 @@
 
 ---
 
+## Языки и состав проекта
+
+![C++20](https://img.shields.io/badge/C%2B%2B20-51.7%25-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-41.9%25-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![CSS](https://img.shields.io/badge/CSS-2.7%25-1572B6?style=flat-square&logo=css3&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-2.3%25-5391FE?style=flat-square&logo=powershell&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-1.2%25-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CMake](https://img.shields.io/badge/CMake-0.2%25-064F8C?style=flat-square&logo=cmake&logoColor=white)
+
+| Язык | Доля | Объём | Назначение |
+|---|---:|---:|---|
+| **C++20** | `51.7%` `██████████░░░░░░░░░░` | `7 470` строк | Нативный модуль Phoenix (`libwess_phoenix_native.so`) |
+| **JavaScript** | `41.9%` `████████░░░░░░░░░░░░` | `4 471` строка | Classic-лаунчер, интерфейс и плагины |
+| **CSS** | `2.7%` `█░░░░░░░░░░░░░░░░░░░` | `367` строк | Темы оформления Classic |
+| **PowerShell** | `2.3%` `█░░░░░░░░░░░░░░░░░░░` | `245` строк | Ярлыки и работа с окном на Windows |
+| **HTML** | `1.2%` `░░░░░░░░░░░░░░░░░░░░` | `68` строк | Заставка запуска Classic |
+| **CMake** | `0.2%` `░░░░░░░░░░░░░░░░░░░░` | `49` строк | Сборка Phoenix Native |
+
+**По модулям:**
+- **Phoenix Native:** `C++20` — `99.7%` (`7 470` строк), `CMake` — `0.3%` (`49` строк).
+- **Classic Launcher:** `JavaScript` — `87.0%` (`4 471` строка), `CSS` — `5.6%`, `PowerShell` — `4.7%`, `HTML` — `2.6%`.
+
+---
+
 ## Совместимость и обратная связь
 
-> **Важно:** проект **проверен только на одной конфигурации:**
-> - **ОС:** Arch Linux (rolling, x86-64)
-> - **Оболочка / композитор:** Hyprland (Wayland)
-> - **Клиенты:** Discord Phoenix `2.0.101989`, Discord Classic `1.0.176`
-> - **Видеокарта:** AMD Radeon RX 6700 XT
+| Система / окружение | Статус | Комментарий |
+|---|---|---|
+| **Arch Linux + Hyprland (Wayland)** | ✅ **Проверено** | AMD Radeon RX 6700 XT, Discord Phoenix `2.0.101989` и Classic `1.0.176` |
+| **Другие дистрибутивы Linux** (Ubuntu, Debian, Fedora, Mint, NixOS и др.) | ❓ **Неизвестно** | Не проверялось |
+| **Другие оболочки / композиторы** (GNOME, KDE Plasma, Sway, X11 и др.) | ❓ **Неизвестно** | Не проверялось |
+| **Windows 10** *(только Classic)* | ⚠️ **Устарело / неизвестно** | Раньше запускалось на Windows 10; последние правки Windows-файлов (`showwin.ps1`, `icons.ps1`, `install.js`) датированы **3 ноября 2026**. Текущая работоспособность после обновлений Discord не проверялась |
 
-Работа на **других дистрибутивах Linux** (Ubuntu, Debian, Fedora, Mint, openSUSE, NixOS и т.д.), **других оболочках и композиторах** (GNOME, KDE Plasma, Sway, X11 и др.), а также поведение на **Windows** (для Classic) **не проверялись и на данный момент неизвестны**.
+Если вы запустили **First Phoenix** на другом дистрибутиве Linux, другом окружении рабочего стола или Windows 10/11 — пожалуйста, напишите мне в Discord и укажите, на какой системе и оболочке работает (или какая проблема возникла):
 
-Если вы запустите **First Phoenix** на другом дистрибутиве Linux, другом окружении рабочего стола или столкнулись с проблемой — пожалуйста, напишите мне в Discord и укажите, на какой системе и оболочке вы проверяли (работает ли запуск, темы, обои, эффекты и вкладка в Настройках):
-
-- **Discord:** [https://discord.com/users/1378771734273982554](https://discord.com/users/1378771734273982554)
+[![Написать в Discord — wess_on](https://img.shields.io/badge/Discord-Написать%20автору%20(wess__on)-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1378771734273982554)
 
 Это очень поможет проверить и улучшить совместимость с другими системами.
 
@@ -98,3 +123,5 @@ npm run discord   # перед запуском полностью закрой�
 - Токены, пароли и переписка **не читаются и не сохраняются**.
 - Платные функции Discord (рамки/эффекты магазина, Nitro) **не обходятся**.
 - Подробнее об авторских правах: см. [NOTICE.txt](NOTICE.txt).
+
+> **by wess · creator wess_on**
