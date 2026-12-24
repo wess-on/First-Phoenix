@@ -2,23 +2,48 @@
 
 [English](README.md) · **Русский**　 / 　[Последний релиз](https://github.com/wess-on/First-Phoenix/releases/latest)　 / 　[Discord · wess_on](https://discord.com/users/1378771734273982554)
 
-# First Phoenix — темы для Discord Phoenix и Classic
+# First Phoenix для Linux и Android
 
-Откройте **Настройки пользователя → by wess_on**, чтобы сменить обои, шрифт, цвета и эффекты Discord. Попробуйте «Сакуру» с падающими лепестками или выберите чистую тему и скройте ненужные панели. Оформление видно только вам. Подписка Nitro не требуется.
+**[Скачать для Linux](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix-linux-x86_64.tar.gz)** · **[Скачать APK для Android](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix.apk)** · [Classic для Windows и Linux](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
 
-> First Phoenix — неофициальная модификация клиента. Её использование может нарушать условия Discord. Используйте на свой риск. Мод сохраняет файлы Discord на диске без изменений и не открывает платные функции.
+First Phoenix проверяет устройство перед запуском Discord Phoenix или установкой Android-сборки. Нажмите **«Совместимость»** на карточке Linux или Android, чтобы посмотреть результаты и подсказки. Если обязательная проверка не прошла, лаунчер покажет причину и заблокирует действие.
 
-## Какую версию скачать
+![Окно First Phoenix на Linux с подключённым Android-планшетом](screenshots/launcher-linux.png)
 
-Нужен установленный клиент Discord для компьютера. Перед запуском мода полностью закройте Discord, включая значок в трее.
+## Как установить лаунчер
 
-| Клиент Discord | Система | Скачать |
-|---|---|---|
-| Phoenix · Rust / GPUI | Linux x86-64 · Wayland | [v1.1.0 Phoenix Native (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz) · [`.sig`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz.sig) · [`.sha256`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz.sha256) · [`public.pem`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-release-public.pem) |
-| Classic · Electron | Linux | [v1.0.0 Classic (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0.tar.gz) |
-| Classic · Electron | Windows · Node.js 22+ | [v1.0.0 Classic (.exe)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/First-Phoenix-Classic.exe) · [ZIP](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0-windows.zip) |
+### Linux x86-64 · Wayland
 
-**Проверено на** Arch Linux + Hyprland · AMD Radeon RX 6700 XT · Phoenix `2.0.101989` / Classic `1.0.176`. Другие окружения Linux и актуальные сборки Windows пока не проверены.
+Нужны официальный клиент Discord Phoenix, Python 3.11+, PyGObject, GTK 4, libadwaita 1.4+ и [библиотеки нативного модуля](docs/PHOENIX-PUBLIC.md). Скачайте архив для Linux. Сравните его SHA-256 с [контрольной суммой в релизе](https://github.com/wess-on/First-Phoenix/releases/tag/v1.2.0). Запустите команды из папки загрузки.
+
+```bash
+sha256sum First-Phoenix-linux-x86_64.tar.gz
+tar -xzf First-Phoenix-linux-x86_64.tar.gz
+cd First-Phoenix-linux-x86_64
+bash install.sh
+```
+
+Откройте **First Phoenix** из меню приложений. Полностью закройте Discord, включая значок в трее. Нажмите **«Запустить Discord»** на карточке Linux. Для настройки оформления откройте **Настройки пользователя → by wess_on** или нажмите **F8**. Внутри архива уже есть подписанный нативный модуль v1.1.0.
+
+- Установщик работает без sudo в папке данных пользователя. Для запуска без установки выполните `bash tools/phoenix-launcher.sh` из распакованной папки.
+- Лаунчер проверяет архитектуру процессора, соединение с Wayland, формат исполняемых файлов и доступность библиотек. Для нестандартного пути задайте `DISCORD_PHOENIX_BIN`. Клавиша **F5** повторяет проверку.
+- Команда `bash tools/phoenix-launcher.sh --check-json` показывает результат без окна. Перед публикацией отчёта уберите пути и серийные номера.
+- Успешная проверка подтверждает готовность окружения. После обновления Discord отдельные функции могут работать иначе.
+
+### Android · телефон или планшет
+
+1. Установите **First-Phoenix.apk** и откройте First Phoenix. Сам лаунчер работает с Android 9. Он проверит версию ОС, архитектуру, свободное место и установленный Discord. Для **мода parity-v30 нужны Android 13 или новее и поддержка arm64-v8a**.
+2. Если совпали все шесть APK, нажмите **«Запустить Discord»**. Компьютер и ADB не требуются.
+3. Для первой установки нужны **шесть отдельных APK parity-v30** для Discord 359024. Лаунчер содержит эталонные хеши, сами файлы он не скачивает. Нажмите **«Выбрать 6 APK»**, разрешите установку из First Phoenix, выделите все шесть файлов вместе и подтвердите установку в Android. После этого разрешение можно отозвать.
+
+Если подпись отличается или уже установлена более новая версия Discord, обновление блокируется. Лаунчер не удаляет приложения. Обновить официальный Discord из Google Play этим комплектом поверх другой подписи нельзя. Для установки с Linux через ADB выберите нужное устройство на вкладке Android. [Структура папки APK и подробная инструкция](docs/LAUNCHER.md).
+
+### Classic · Windows и Linux
+
+Classic доступен отдельно в [релизе v1.0.0](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0). Выберите файл Classic для своей системы и следуйте инструкции ниже.
+
+> First Phoenix — неофициальная модификация. Используйте её на свой риск. На Linux мод работает в памяти, на Android используется локально подписанный пакет Discord. Платные функции не открываются.
+
 
 ## Как выглядят настройки
 
@@ -28,7 +53,7 @@
 
 ## Возможности
 
-### Phoenix Native (`phoenix-linux-x86_64.tar.gz`, v1.1.0)
+### Нативный модуль Phoenix для Linux
 - **Встроенная вкладка `by wess_on` прямо в Настройках Discord:** 6 разделов (`Стиль | Фон | Эффекты | Лишнее | Ещё | Плагины`), полноразмерная страница с полным скрытием родной правой вкладки (без просвечивания), прокрутка колёсиком, резервная плавающая пилюля и хоткей `F8` / `Ctrl+Shift+L`.
 - **Темы на лету (в RAM):** 8 готовых стилей (`Sakura`, `Matrix`, `Cyberpunk`, `Ocean`, `Winter`, `Sunset`, `Crimson`, `Чистый`), 8 быстрых акцентов, насыщенность фона (`0..16`).
 - **Настоящие обои и прозрачность:** загрузка локальных JPEG/PNG под полупрозрачные панели Discord (`panelAlpha 5..100%`, `wallpaperDim 0..90%`, авто-акцент из обоев).
@@ -49,33 +74,8 @@
 
 ---
 
-## Установка
-
-### 1. Discord Phoenix (Linux x86-64, Wayland, v1.1.0)
-Скачайте `phoenix-linux-x86_64.tar.gz`, `.sig` и `phoenix-release-public.pem` из таблицы выше.
-Перед распаковкой сверьте SHA-256 публичного ключа (`ee72a47333e6395580f8441c62d00fe58aad4bef4b7e7631b0079c2fba1b7c0c`) и проверьте подпись:
-
-```bash
-sha256sum phoenix-release-public.pem
-openssl pkeyutl -verify -pubin -inkey phoenix-release-public.pem -rawin \
-  -in phoenix-linux-x86_64.tar.gz -sigfile phoenix-linux-x86_64.tar.gz.sig
-tar -xzf phoenix-linux-x86_64.tar.gz
-cd phoenix-linux-x86_64
-npm run phoenix:native
-```
-
-Дополнительно:
-- `npm run phoenix:native:desktop` — добавить ярлык **Discord (by wess)** в меню приложений.
-- `npm run phoenix:native:set -- sakura` — быстро переключить пресет из терминала.
-- `WESS_PLUGINS_OFF=1 npm run phoenix:native` — запуск без вкладки плагинов.
-- `WESS_NATIVE_TAB=0 npm run phoenix:native` — аварийный запуск только с резервной пилюлей / `F8`.
-- `WESS_REBUILD=1 npm run phoenix:native` — локальная пересборка открытых исходников против закрытого ядра на один запуск.
-- `DISCORD_PHOENIX_BIN=/путь/к/discord-phoenix npm run phoenix:native` — если клиент установлен в нестандартный каталог.
-
-**Зависимости:** `openssl` (`libcrypto`, Ed25519), GNU `sha256sum`, `node` 22+, `npm`, `wayland-client`, `cairo`, `libjpeg`, `libpng`, `lua5.4`, `glib-2.0`, `gio-2.0`, `pangocairo` (опционально `wl-clipboard` для инструментов чата и `zenity` для выбора файлов).
-
-### 2. Discord Classic (Windows / Linux)
-- **Для Windows (один файл `.exe`):** скачайте **`First-Phoenix-Classic.exe`** по ссылке в таблице выше, полностью закройте Discord и просто запустите его (файлы распакуются автоматически в `%LOCALAPPDATA%\First-Phoenix-Classic\`). Требуется установленный **Node.js 22+**.
+## Установка Classic для Windows и Linux
+- **Для Windows (один файл `.exe`):** скачайте **`First-Phoenix-Classic.exe`** из [релиза v1.0.0](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0), полностью закройте Discord и просто запустите его (файлы распакуются автоматически в `%LOCALAPPDATA%\First-Phoenix-Classic\`). Требуется установленный **Node.js 22+**.
 - **Для Windows (архив `.zip`):** альтернативный вариант — `discord-by-wess-classic-v1.0.0-windows.zip` (распаковать в папку и запустить `First-Phoenix-Classic.exe` или `run-windows.bat`).
 - **Для Linux:** скачайте `discord-by-wess-classic-v1.0.0.tar.gz`:
 
@@ -93,6 +93,8 @@ npm run discord   # перед запуском полностью закрой�
 
 В репозитории опубликована открытая часть исходников **First Phoenix** (интерфейс, патчи тем/шрифтов, обои, Lua-плагины, инструменты чата, лаунчеры и Classic-версия), а закрытое ядро поставляется в виде предсобранного архива `phoenix/native/core/libwess_core.a` с проверкой `core/SHA256SUMS`.
 
+- `android/launcher/` — приложение для Android, эталонные хеши и скрипт сборки.
+- `tools/phoenix-launcher.py`, `tools/phoenix_checks.py`, `tools/launcher-ui/` — окно Linux и диагностика.
 - `phoenix/native/` — открытые модули C++20 (`elf_scanner`, `theme_patcher`, `theme_presets`, `font_patcher`, `wallpaper`, `plugins`, `chat_tools`, `message_log`, `message_rpc.mjs`, `wayland_ui`, `loader`, `CMakeLists.txt`).
 - `phoenix/native/core/` — закрытое статическое ядро (`libwess_core.a`), `SHA256SUMS` и публичный ключ Ed25519 `public.pem`.
 - `phoenix/plugins/` — встроенные виджеты и шаблоны ответов на Lua 5.4.
@@ -106,30 +108,7 @@ npm run discord   # перед запуском полностью закрой�
 
 Если проверили мод на другой системе, напишите [wess_on в Discord](https://discord.com/users/1378771734273982554). Укажите ОС, версию клиента, окружение рабочего стола и что получилось. Уберите личные данные со скриншотов.
 
-<details>
-<summary>Языки и состав проекта</summary>
 
-![C++20](https://img.shields.io/badge/C%2B%2B20-51.7%25-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-41.9%25-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![CSS](https://img.shields.io/badge/CSS-2.7%25-1572B6?style=flat-square&logo=css3&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-2.3%25-5391FE?style=flat-square&logo=powershell&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-1.2%25-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CMake](https://img.shields.io/badge/CMake-0.2%25-064F8C?style=flat-square&logo=cmake&logoColor=white)
-
-| Язык | Доля | Объём | Назначение |
-|---|---:|---:|---|
-| **C++20** | `51.7%` `██████████░░░░░░░░░░` | `7 470` строк | Нативный модуль Phoenix (`libwess_phoenix_native.so`) |
-| **JavaScript** | `41.9%` `████████░░░░░░░░░░░░` | `4 471` строка | Classic-лаунчер, интерфейс и плагины |
-| **CSS** | `2.7%` `█░░░░░░░░░░░░░░░░░░░` | `367` строк | Темы оформления Classic |
-| **PowerShell** | `2.3%` `█░░░░░░░░░░░░░░░░░░░` | `245` строк | Ярлыки и работа с окном на Windows |
-| **HTML** | `1.2%` `░░░░░░░░░░░░░░░░░░░░` | `68` строк | Заставка запуска Classic |
-| **CMake** | `0.2%` `░░░░░░░░░░░░░░░░░░░░` | `49` строк | Сборка Phoenix Native |
-
-**По модулям:**
-- **Phoenix Native:** `C++20` — `99.7%` (`7 470` строк), `CMake` — `0.3%` (`49` строк).
-- **Classic Launcher:** `JavaScript` — `87.0%` (`4 471` строка), `CSS` — `5.6%`, `PowerShell` — `4.7%`, `HTML` — `2.6%`.
-
-</details>
 
 ---
 

@@ -2,23 +2,48 @@
 
 **English** · [Русский](README.ru.md)　 / 　[Latest release](https://github.com/wess-on/First-Phoenix/releases/latest)　 / 　[Discord · wess_on](https://discord.com/users/1378771734273982554)
 
-# First Phoenix — custom themes for Discord Phoenix and Classic
+# First Phoenix · Linux and Android
 
-Open **User Settings → by wess_on** to change your Discord wallpaper, fonts, colors and animated effects. Try Sakura with falling petals or switch to a clean layout and hide the panels you rarely use. Changes are local and require no Nitro subscription.
+**[Download the Linux launcher](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix-linux-x86_64.tar.gz)** · **[Download the Android launcher](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix.apk)** · [Classic for Windows and Linux](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
 
-> First Phoenix is an unofficial desktop mod. Client modifications may violate Discord’s terms. Use at your own risk. The mod leaves Discord files on disk intact and does not unlock paid features.
+First Phoenix checks your setup before you run Discord Phoenix or install the Android mod. Open a device card to see what passed, what needs attention and what to do next. The launcher UI is in Russian.
 
-## Choose your download
+![First Phoenix on Linux with an Android tablet connected](screenshots/launcher-linux.png)
 
-You need the official Discord desktop app. Quit it completely, including the tray icon, before launching the mod.
+## Install the launcher
 
-| Discord client | System | Download |
-|---|---|---|
-| Phoenix · Rust / GPUI | Linux x86-64 · Wayland | [v1.1.0 Phoenix Native (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz) · [`.sig`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz.sig) · [`.sha256`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-linux-x86_64.tar.gz.sha256) · [`public.pem`](https://github.com/wess-on/First-Phoenix/releases/download/v1.1.0/phoenix-release-public.pem) |
-| Classic · Electron | Linux | [v1.0.0 Classic (.tar.gz)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0.tar.gz) |
-| Classic · Electron | Windows · Node.js 22+ | [v1.0.0 Classic (.exe)](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/First-Phoenix-Classic.exe) · [ZIP](https://github.com/wess-on/First-Phoenix/releases/download/v1.0.0/discord-by-wess-classic-v1.0.0-windows.zip) |
+### Linux x86-64 · Wayland
 
-**Tested on** Arch Linux + Hyprland · AMD Radeon RX 6700 XT · Phoenix `2.0.101989` / Classic `1.0.176`. Other Linux environments and current Windows builds are unverified.
+Install Python 3.11+, PyGObject, GTK 4 and libadwaita 1.4+. You need the official Discord Phoenix desktop client and the [native runtime dependencies](docs/PHOENIX-PUBLIC.md). Download the Linux archive above. Compare its SHA-256 with the [release notes](https://github.com/wess-on/First-Phoenix/releases/tag/v1.2.0), then run these commands from your download folder.
+
+```bash
+sha256sum First-Phoenix-linux-x86_64.tar.gz
+tar -xzf First-Phoenix-linux-x86_64.tar.gz
+cd First-Phoenix-linux-x86_64
+bash install.sh
+```
+
+Open **First Phoenix** from your application menu. Quit Discord completely, including its tray app, then select **Запустить Discord** in the Linux card. Press **F8** or open **User Settings → by wess_on** to customize Discord. The archive includes the signed v1.1.0 native module. No separate module download or compiler is required.
+
+- The installer writes to your XDG user data directory. No sudo or changes to startup settings. For portable use, skip `install.sh` and run `bash tools/phoenix-launcher.sh` in the extracted directory.
+- The Linux checks cover CPU architecture, a live Wayland socket, executable format and linked libraries. Set `DISCORD_PHOENIX_BIN` to the full path of a custom `discord-phoenix` executable. Use **F5** to check again.
+- For a machine-readable report, run `bash tools/phoenix-launcher.sh --check-json`. Remove paths and device serials before sharing. Read `ready` and `blockers` to determine whether an action is available.
+- The launcher verifies prerequisites. Discord updates can still affect individual features.
+
+### Android · phone or tablet
+
+1. Install **First-Phoenix.apk** and open First Phoenix. The launcher runs on Android 9+ and checks Android API level, supported ABIs, storage and the installed Discord package. The **parity-v30 mod requires Android 13+ and arm64-v8a**.
+2. If all six installed files match, tap **Запустить Discord**. No ADB connection or PC is required.
+3. For a first installation you need your own **six parity-v30 APK files** for Discord build 359024. The launcher contains their reference hashes only. It cannot convert a Play Store installation or download the files. Tap **Выбрать 6 APK**, grant installation permission to First Phoenix, select all six files together and confirm in Android. You may revoke that permission afterwards.
+
+A different signing certificate or a newer installed version blocks the update. The launcher never uninstalls Discord. The Linux launcher also supports ADB with explicit device selection. See the [detailed setup guide in Russian](docs/LAUNCHER.md) for the local directory layout and build instructions.
+
+### Classic · Windows and Linux
+
+Classic remains a separate [v1.0.0 release](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0). Use the Classic files for your platform and follow the instructions below.
+
+> First Phoenix is an unofficial modification. Use it at your own risk. On Linux the mod runs in memory. Android installation uses a locally signed Discord package. It does not unlock paid features.
+
 
 ## Inside Discord settings
 
@@ -39,33 +64,7 @@ Full-size screenshots · [Phoenix](screenshots/phoenix-settings.png) · [Classic
 
 Classic adds avatar frames, per-server and per-DM themes, local plugins and telemetry filters. The launcher connects through an Electron debugging pipe without opening a listening port.
 
-## Installation
-
-### Phoenix on Linux (v1.1.0)
-
-Required runtime dependencies: **OpenSSL (`libcrypto`, Ed25519)**, GNU `sha256sum`, **Node.js 22+**, `npm`, `wayland-client`, `cairo`, `libjpeg`, `libpng`, **Lua 5.4**, `glib-2.0`, `gio-2.0` and `pangocairo`. Optional: `wl-clipboard` (chat tools) and `zenity` (file picker).
-
-Verify the release signature before extracting (expected `phoenix-release-public.pem` SHA-256: `ee72a47333e6395580f8441c62d00fe58aad4bef4b7e7631b0079c2fba1b7c0c`):
-
-```bash
-sha256sum phoenix-release-public.pem
-openssl pkeyutl -verify -pubin -inkey phoenix-release-public.pem -rawin \
-  -in phoenix-linux-x86_64.tar.gz -sigfile phoenix-linux-x86_64.tar.gz.sig
-tar -xzf phoenix-linux-x86_64.tar.gz
-cd phoenix-linux-x86_64
-npm run phoenix:native
-```
-
-Open **User Settings → by wess_on** or press **F8** or **Ctrl+Shift+L**. The settings panel shown above is in Russian.
-
-| Task | Command |
-|---|---|
-| Add a desktop shortcut | `npm run phoenix:native:desktop` |
-| Apply Sakura | `npm run phoenix:native:set -- sakura` |
-| Launch without plugins | `WESS_PLUGINS_OFF=1 npm run phoenix:native` |
-| Start with the floating panel if the settings tab fails | `WESS_NATIVE_TAB=0 npm run phoenix:native` |
-| Local rebuild from included open sources (skips signature for 1 run) | `WESS_REBUILD=1 npm run phoenix:native` |
-| Specify your Discord executable | `DISCORD_PHOENIX_BIN=/path/to/discord-phoenix npm run phoenix:native` |
+## Install Classic from [v1.0.0](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
 
 ### Classic on Windows
 
@@ -89,6 +88,8 @@ On either platform, press **Ctrl+Shift+L** to open Classic settings.
 
 This repository publishes the open-source parts of **First Phoenix** (UI, theme/font/wallpaper patchers, Lua plugins, chat tools, launchers, and Classic Electron mod) while keeping the proprietary core distributed as the prebuilt archive `phoenix/native/core/libwess_core.a` verified by `core/SHA256SUMS`.
 
+- `android/launcher/` — Android application, reference hashes and APK build script.
+- `tools/phoenix-launcher.py`, `tools/phoenix_checks.py`, `tools/launcher-ui/` — Linux UI and compatibility checks.
 - `phoenix/native/` — open-source C++20 modules (`elf_scanner`, `theme_patcher`, `theme_presets`, `font_patcher`, `wallpaper`, `plugins`, `chat_tools`, `message_log`, `message_rpc.mjs`, `wayland_ui`, `loader`, `CMakeLists.txt`).
 - `phoenix/native/core/` — closed static core (`libwess_core.a`), `SHA256SUMS` and Ed25519 `public.pem`.
 - `phoenix/plugins/` — built-in Lua 5.4 widget and reply templates.

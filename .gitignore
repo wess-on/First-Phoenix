@@ -6,3 +6,7 @@ Screenshot*.png
 phoenix/native/build/
 phoenix/native/private/
 .phoenix-signing/
+
+__pycache__/
+*.p12
+*.pass

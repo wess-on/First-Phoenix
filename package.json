@@ -7,6 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
+    "phoenix:launcher": "bash tools/phoenix-launcher.sh",
     "phoenix:native": "bash tools/phoenix-native.sh",
     "phoenix:native:set": "bash tools/phoenix-native-set.sh",
     "phoenix:native:desktop": "bash tools/phoenix-native-desktop.sh",

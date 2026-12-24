@@ -1,0 +1,41 @@
+window, .background { background-color: #121117; color: #f7f5fc; }
+headerbar { background: #17161e; box-shadow: none; border-bottom: 1px solid #2e2b37; padding: 5px 16px; }
+.brand { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+button { border-radius: 10px; background: #302e3a; box-shadow: none; font-weight: 600; padding: 8px 15px; }
+button:hover { background-color: #423e50; }
+button:active { background-color: #50495d; }
+button:disabled { opacity: .53; }
+button.flat, windowcontrols button { background: transparent; padding: 5px 9px; }
+button.flat:hover, windowcontrols button:hover { background: #312e3d; }
+.tabs { padding: 4px; background: #0f0f15; border: 1px solid #2d2a35; border-radius: 13px; }
+.tabs button { background: transparent; color: #afaaba; padding: 5px 18px; min-height: 22px; border-radius: 9px; }
+.tabs button:hover { color: white; }
+.tabs button:checked { background: #36313f; color: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.2); }
+.hero { background-image: url("dusk.svg"); background-size: cover; background-position: 72% 54%; background-repeat:no-repeat; border-radius: 21px; padding: 0 32px; min-height: 180px; }
+.hero-title { font-size: 37px; font-weight: 850; letter-spacing: -1.2px; }
+.author { font-weight: 800; color: #ffacbd; font-size: 11px; letter-spacing: 2px; }
+.subtitle { color: #e2d5ea; font-size: 14px; }
+.card, .sheet { background: #1d1c25; border: 1px solid #33303e; border-radius: 19px; padding: 23px; }
+.sheet { padding: 8px 20px; }
+.platform { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+.glyph { border-radius: 14px; padding: 13px; background: #413045; color: #ffa9bf; }
+.android .glyph { background: #243f3d; color: #77e7c1; }
+.status { font-weight: 650; font-size: 12px; padding: 5px 10px; border-radius: 20px; background: #302e3a; }
+.ok { color: #78e2bb; }
+.warn { color: #ffd091; }
+.fail { color: #ff9aab; }
+.status.ok { background: #213936; }
+.status.warn { background: #423327; }
+.status.fail { background: #472932; }
+.muted { color: #aaa6bb; font-size: 13px; }
+.value { color: #f0eef6; font-size: 14px; font-weight: 550; }
+.section { font-size: 16px; font-weight: 700; }
+.separator { background: #35323e; min-height: 1px; }
+button.primary { background: linear-gradient(110deg, #ffacc0, #ff91a9); color: #321622; padding: 12px 15px; font-size: 14px; font-weight: 750; }
+button.primary:hover { background: #ffbdd0; }
+button.primary:disabled { background: #3a3746; color: #b6b2c7; opacity: 1; }
+button.details { color: #d3cede; padding: 7px 0; }
+button.details:hover { color: #ffb6ca; background: transparent; }
+.footer { padding: 10px 26px; border-top: 1px solid #2a2933; background: #17161e; }
+.footer button { font-size: 13px; color: #c3bfd0; }
+.log text { background-color: #0e0d13; color: #dbd7e8; font: 12px monospace; }
