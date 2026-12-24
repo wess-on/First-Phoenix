@@ -4,7 +4,7 @@
 
 # First Phoenix · Linux and Android
 
-**[Download the Linux launcher](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix-linux-x86_64.tar.gz)** · **[Download the Android launcher](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix.apk)** · [Classic for Windows and Linux](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
+**[Download the Linux launcher](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix-linux-x86_64.tar.gz)** · **[Download the Android launcher](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.1/First-Phoenix.apk)** · [Classic for Windows and Linux](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
 
 First Phoenix checks your setup before you run Discord Phoenix or install the Android mod. Open a device card to see what passed, what needs attention and what to do next. The launcher UI is in Russian.
 
@@ -33,8 +33,8 @@ Open **First Phoenix** from your application menu. Quit Discord completely, incl
 ### Android · phone or tablet
 
 1. Install **First-Phoenix.apk** and open First Phoenix. The launcher runs on Android 9+ and checks Android API level, supported ABIs, storage and the installed Discord package. The **parity-v30 mod requires Android 13+ and arm64-v8a**.
-2. If all six installed files match, tap **Запустить Discord**. No ADB connection or PC is required.
-3. For a first installation you need your own **six parity-v30 APK files** for Discord build 359024. The launcher contains their reference hashes only. It cannot convert a Play Store installation or download the files. Tap **Выбрать 6 APK**, grant installation permission to First Phoenix, select all six files together and confirm in Android. You may revoke that permission afterwards.
+2. Tap **Скачать и установить**, leave the URL blank and tap **Скачать**. If prompted, allow installs from First Phoenix, then repeat. Launcher 1.2.1 downloads parity-v30 (244 MiB) through a Cloudflare Worker, checks all six APKs against their embedded SHA-256 hashes and asks Android to confirm installation.
+3. If already installed, tap **Запустить Discord** to launch or **Проверить загрузку** to test the download without reinstalling. A direct HTTPS ZIP link or six local APKs can also be used.
 
 A different signing certificate or a newer installed version blocks the update. The launcher never uninstalls Discord. The Linux launcher also supports ADB with explicit device selection. See the [detailed setup guide in Russian](docs/LAUNCHER.md) for the local directory layout and build instructions.
 

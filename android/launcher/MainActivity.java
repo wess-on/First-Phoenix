@@ -11,6 +11,7 @@ import android.provider.Settings;
 import android.view.*;
 import android.widget.*;
 import java.io.*;
+import java.net.URL;
 import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.*;
@@ -285,28 +286,61 @@ public final class MainActivity extends Activity {
         line(app, "Формат", "Split APK", TEXT);
         line(app, "Проверка APK", s.identical ? "6 из 6 совпали" : "Не подтверждено", s.identical ? GREEN : MUTED);
         divider(app);
-        add(app, text(ok ? (s.identical ? "✓  Установлена проверенная сборка" : "Выберите все шесть APK из комплекта parity-v30.")
+        add(app, text(ok ? (s.identical ? "✓  Установлена проверенная сборка" : "Скачайте ZIP по ссылке или выберите шесть APK.")
                          : s.reason, 14, ok ? (s.identical ? GREEN : MUTED) : PINK, true), 14);
         if (ok) {
-            add(app, action(s.identical ? "Запустить Discord" : "Выбрать 6 APK", true, v -> {
+            add(app, action(s.identical ? "Запустить Discord" : "Скачать и установить", true, v -> {
                 if (s.identical) {
                     Intent launch = getPackageManager().getLaunchIntentForPackage(Parity.PACKAGE);
                     if (launch != null) startActivity(launch); else scan();
-                } else pick();
+                } else sourceDialog(false);
             }), 16);
+            if (!s.identical) add(app, action("Выбрать 6 APK", false, v -> pick()), 10);
+            else add(device, action("Проверить загрузку", false, v -> sourceDialog(true)), 14);
         }
     }
 
-    private void pick() {
+    private void sourceDialog(boolean verifyOnly) {
+        EditText field = new EditText(this);
+        field.setSingleLine();
+        field.setHint("Автоматически · First Phoenix");
+        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT |
+                android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Загрузка parity-v30")
+                .setMessage("Загрузка с сервера First Phoenix · 244 МиБ. Оставьте поле пустым или укажите свою ссылку на ZIP. " + (verifyOnly
+                        ? "Проверка без установки." : "После сверки SHA-256 Android запросит подтверждение."))
+                .setView(field).setNegativeButton("Отмена", null)
+                .setPositiveButton("Скачать", null).create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            try {
+                String source = field.getText().toString().trim();
+                URL url = Download.url(source.isEmpty()
+                        ? "https://first-phoenix-updates.qwerdtroan.workers.dev/parity-v30.zip" : source);
+                if (verifyOnly || permission()) begin(null, url, verifyOnly);
+                dialog.dismiss();
+            } catch (IOException e) {
+                field.setError(e.getMessage());
+            }
+        });
+    }
+
+    private boolean permission() {
         if (!getPackageManager().canRequestPackageInstalls()) {
             new AlertDialog.Builder(this).setTitle("Установка приложений")
-                .setMessage("Для передачи APK установщику Android разрешите установку из First Phoenix. Затем вернитесь и выберите файлы.")
+                .setMessage("Для передачи APK установщику Android разрешите установку из First Phoenix. Затем вернитесь и повторите действие.")
                 .setNegativeButton("Отмена", null)
                 .setPositiveButton("Открыть настройки", (d, i) -> startActivity(new Intent(
                         Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))))
                 .show();
-            return;
+            return false;
         }
+        return true;
+    }
+
+    private void pick() {
+        if (!permission()) return;
         Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                 .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
         startActivityForResult(picker, PICK_APKS);
@@ -326,25 +360,40 @@ public final class MainActivity extends Activity {
             if (uri == null || !"content".equals(uri.getScheme())) return;
             uris.add(uri);
         }
+        begin(uris, null, false);
+    }
+
+    private void progress(int percent) {
+        runOnUiThread(() -> caption.setText("Загрузка и проверка · " + percent + "%"));
+    }
+
+    private void begin(List<Uri> uris, URL url, boolean verifyOnly) {
+        if (busy) return;
         busy = true;
         refresh.setEnabled(false);
         details.removeAllViews();
         caption.setText("Сверяем SHA-256 всех APK…");
         worker.execute(() -> {
             try {
-                install(uris);
+                if (verifyOnly) {
+                    Parity check = verifier();
+                    Download.fetch(url, (i, input) -> check.verify(input, null), this::progress);
+                    check.finish();
+                } else install(uris, url);
                 runOnUiThread(() -> {
                     busy = false;
                     refresh.setEnabled(true);
-                    caption.setText("Комплект передан установщику Android");
+                    caption.setText(verifyOnly ? "Проверено · 6 из 6 APK совпали" : "Комплект передан установщику Android");
+                    if (verifyOnly) add(details, action("Вернуться", false, v -> scan()), 0);
                 });
             } catch (Exception ex) {
-                runOnUiThread(() -> error(ex));
+                runOnUiThread(() -> error(url == null || ex instanceof Download.SourceError ? ex : new IOException(
+                        "Проверьте интернет и прямую ссылку на ZIP. Ссылка могла истечь или SHA-256 не совпадает.")));
             }
         });
     }
 
-    private void install(List<Uri> uris) throws Exception {
+    private void install(List<Uri> uris, URL url) throws Exception {
         State state = inspect();
         if (state.reason != null || state.identical) throw new IOException("Повторите проверку устройства");
         PackageInstaller installer = getPackageManager().getPackageInstaller();
@@ -356,11 +405,16 @@ public final class MainActivity extends Activity {
         boolean committed = false;
         try (PackageInstaller.Session session = installer.openSession(id)) {
             Parity check = verifier();
-            for (int i = 0; i < uris.size(); i++) {
-                try (InputStream input = getContentResolver().openInputStream(uris.get(i));
-                     OutputStream output = session.openWrite("part" + i + ".apk", 0, -1)) {
+            Download.Sink sink = (i, input) -> {
+                try (OutputStream output = session.openWrite("part" + i + ".apk", 0, -1)) {
                     check.verify(input, output);
                     session.fsync(output);
+                }
+            };
+            if (url != null) Download.fetch(url, sink, this::progress);
+            else for (int i = 0; i < uris.size(); i++) {
+                try (InputStream input = getContentResolver().openInputStream(uris.get(i))) {
+                    sink.write(i, input);
                 }
             }
             check.finish();

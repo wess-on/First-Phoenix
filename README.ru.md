@@ -4,7 +4,7 @@
 
 # First Phoenix для Linux и Android
 
-**[Скачать для Linux](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix-linux-x86_64.tar.gz)** · **[Скачать APK для Android](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix.apk)** · [Classic для Windows и Linux](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
+**[Скачать для Linux](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.0/First-Phoenix-linux-x86_64.tar.gz)** · **[Скачать APK для Android](https://github.com/wess-on/First-Phoenix/releases/download/v1.2.1/First-Phoenix.apk)** · [Classic для Windows и Linux](https://github.com/wess-on/First-Phoenix/releases/tag/v1.0.0)
 
 First Phoenix проверяет устройство перед запуском Discord Phoenix или установкой Android-сборки. Нажмите **«Совместимость»** на карточке Linux или Android, чтобы посмотреть результаты и подсказки. Если обязательная проверка не прошла, лаунчер покажет причину и заблокирует действие.
 
@@ -33,8 +33,8 @@ bash install.sh
 ### Android · телефон или планшет
 
 1. Установите **First-Phoenix.apk** и откройте First Phoenix. Сам лаунчер работает с Android 9. Он проверит версию ОС, архитектуру, свободное место и установленный Discord. Для **мода parity-v30 нужны Android 13 или новее и поддержка arm64-v8a**.
-2. Если совпали все шесть APK, нажмите **«Запустить Discord»**. Компьютер и ADB не требуются.
-3. Для первой установки нужны **шесть отдельных APK parity-v30** для Discord 359024. Лаунчер содержит эталонные хеши, сами файлы он не скачивает. Нажмите **«Выбрать 6 APK»**, разрешите установку из First Phoenix, выделите все шесть файлов вместе и подтвердите установку в Android. После этого разрешение можно отозвать.
+2. Нажмите **«Скачать и установить»**, оставьте поле ссылки пустым и нажмите **«Скачать»**. При запросе разрешите установку из First Phoenix и повторите действие. Лаунчер 1.2.1 скачает parity-v30 (244 МиБ) через Cloudflare Worker, проверит все шесть APK и передаст комплект Android для подтверждения.
+3. Если сборка уже установлена, выберите **«Запустить Discord»** или **«Проверить загрузку»**. Проверка скачивает архив без установки. В качестве запасного источника можно использовать прямую HTTPS-ссылку на ZIP или шесть локальных APK.
 
 Если подпись отличается или уже установлена более новая версия Discord, обновление блокируется. Лаунчер не удаляет приложения. Обновить официальный Discord из Google Play этим комплектом поверх другой подписи нельзя. Для установки с Linux через ADB выберите нужное устройство на вкладке Android. [Структура папки APK и подробная инструкция](docs/LAUNCHER.md).
 
